@@ -1,0 +1,426 @@
+$engine: 3
+$onesync: on
+name: Ascend Framework
+version: 1.0.1
+author: Sanyo & ascend Dev team
+description: An advanced FiveM RP framework including jobs, gangs, housing & more!
+
+tasks:
+  #  Download Base Files
+  - action: download_github
+    src: https://github.com/Ascend-Fivem/txAdminRecipe
+    ref: main
+    dest: ./tmp/ascend
+
+  - action: move_path
+    src: ./tmp/ascend/server.cfg
+    dest: ./server.cfg
+
+  - action: move_path
+    src: ./tmp/ascend/myLogo.png
+    dest: ./myLogo.png
+
+  # Prepare Database
+  - action: connect_database
+  - action: query_database
+    file: ./tmp/ascend/ascend.sql
+
+  # STANDALONE
+  - action: download_github
+    src: https://github.com/citizenfx/cfx-server-data
+    subpath: resources
+    dest: ./resources/[cfx-default]
+  - action: remove_path
+    path: ./resources/[cfx-default]/[gameplay]/chat
+
+  - action: download_file
+    path: ./tmp/files/oxmysql.zip
+    url: https://github.com/overextended/oxmysql/releases/download/v2.14.1/oxmysql.zip
+  - action: unzip
+    dest: ./resources/[standalone]
+    src: ./tmp/files/oxmysql.zip
+
+  - action: download_file
+    path: ./tmp/menuv.zip
+    url: https://github.com/ThymonA/menuv/releases/download/v1.4.1/menuv_v1.4.1.zip
+  - action: unzip
+    dest: ./resources/[standalone]/menuv
+    src: ./tmp/menuv.zip
+
+  - action: download_github
+    dest: ./resources/[standalone]/bob74_ipl
+    ref: master
+    src: https://github.com/Ascend-Fivem/bob74_ipl
+
+  - action: download_github
+    dest: ./resources/[standalone]/safecracker
+    ref: main
+    src: https://github.com/Ascend-Fivem/safecracker
+
+  - action: download_file
+    path: ./tmp/files/screencapture.zip
+    url: https://github.com/itschip/screencapture/releases/latest/download/screencapture.zip
+  - action: unzip
+    dest: ./resources/[standalone]
+    src: ./tmp/files/screencapture.zip
+
+  - action: download_github
+    dest: ./resources/[standalone]/progressbar
+    ref: main
+    src: https://github.com/Ascend-Fivem/progressbar
+
+  - action: download_github
+    dest: ./resources/[standalone]/interact-sound
+    ref: master
+    src: https://github.com/Ascend-Fivem/interact-sound
+
+  - action: download_github
+    dest: ./resources/[standalone]/connectqueue
+    ref: master
+    src: https://github.com/Ascend-Fivem/connectqueue
+
+  - action: download_github
+    dest: ./resources/[standalone]/PolyZone
+    ref: master
+    src: https://github.com/Ascend-Fivem/PolyZone
+
+  - action: waste_time # prevent github throttling
+    seconds: 10
+
+    # VOICE
+  - action: download_github
+    dest: ./resources/[voice]/pma-voice
+    ref: main
+    src: https://github.com/AvarianKnight/pma-voice
+
+  - action: download_github
+    dest: ./resources/[voice]/ascend-radio
+    ref: main
+    src: https://github.com/Ascend-Fivem/ascend-radio
+
+    # MAPS
+  - action: download_github
+    dest: ./resources/[defaultmaps]/hospital_map
+    ref: main
+    src: https://github.com/Ascend-Fivem/hospital_map
+
+  - action: download_github
+    dest: ./resources/[defaultmaps]/dealer_map
+    ref: main
+    src: https://github.com/Ascend-Fivem/dealer_map
+
+  - action: download_github
+    dest: ./resources/[defaultmaps]/[prison_map]
+    ref: main
+    src: https://github.com/Ascend-Fivem/prison_map
+
+  - action: waste_time # prevent github throttling
+    seconds: 10
+
+  # Downloading QBCore resources
+  - action: download_github
+    dest: ./resources/ascend]/ascend-base
+    ref: main
+    src: https://github.com/Ascend-Fivem/ascend-base
+
+  - action: download_github
+    dest: ./resources/[ascend]/ascend-scoreboard
+    ref: main
+    src: https://github.com/Ascend-Fivem/ascend-scoreboard
+
+  - action: download_github
+    dest: ./resources/[ascend]/ascend-adminmenu
+    ref: main
+    src: https://github.com/Ascend-Fivem/ascend-adminmenu
+
+  - action: download_github
+    dest: ./resources/[ascend]/ascend-multicharacter
+    ref: main
+    src: https://github.com/Ascend-Fivem/ascend-multicharacter
+
+  - action: download_github
+    dest: ./resources/[ascend]/ascend-target
+    ref: main
+    src: https://github.com/Ascend-Fivem/ascend-target
+
+  - action: download_github
+    dest: ./resources/[ascend]/ascend-vehiclesales
+    ref: main
+    src: https://github.com/Ascend-Fivem/ascend-vehiclesales
+
+  - action: download_github
+    dest: ./resources/[ascend]/ascend-vehicleshop
+    ref: main
+    src: https://github.com/Ascend-Fivem/ascend-vehicleshop
+
+  - action: download_github
+    dest: ./resources/[ascend]/ascend-houserobbery
+    ref: main
+    src: https://github.com/Ascend-Fivem/ascend-houserobbery
+
+  - action: waste_time # prevent github throttling
+    seconds: 10
+
+  - action: download_github
+    dest: ./resources/[ascend]/ascend-prison
+    ref: main
+    src: https://github.com/Ascend-Fivem/ascend-prison
+
+  - action: download_github
+    dest: ./resources/[ascend]/ascend-hud
+    ref: main
+    src: https://github.com/Ascend-Fivem/ascend-hud
+
+  - action: download_github
+    dest: ./resources/[ascend]/ascend-management
+    ref: main
+    src: https://github.com/Ascend-Fivem/ascend-management
+
+  - action: download_github
+    dest: ./resources/[ascend]/ascend-weed
+    ref: main
+    src: https://github.com/Ascend-Fivem/ascend-weed
+
+  - action: download_github
+    dest: ./resources/[ascend]/ascend-lapraces
+    ref: main
+    src: https://github.com/Ascend-Fivem/ascend-lapraces
+
+  - action: download_github
+    dest: ./resources/[ascend]/ascend-inventory
+    ref: main
+    src: https://github.com/Ascend-Fivem/ascend-inventory
+
+  - action: download_github
+    dest: ./resources/[ascend]/ascend-houses
+    ref: main
+    src: https://github.com/Ascend-Fivem/ascend-houses
+
+  - action: download_github
+    dest: ./resources/[ascend]/ascend-garages
+    ref: main
+    src: https://github.com/Ascend-Fivem/ascend-garages
+
+  - action: download_github
+    dest: ./resources/[ascend]/ascend-ambulancejob
+    ref: main
+    src: https://github.com/Ascend-Fivem/ascend-ambulancejob
+
+  - action: waste_time # prevent github throttling
+    seconds: 10
+
+  - action: download_github
+    dest: ./resources/[ascend]/ascend-radialmenu
+    ref: main
+    src: https://github.com/Ascend-Fivem/ascend-radialmenu
+
+  - action: download_github
+    dest: ./resources/[ascend]/ascend-crypto
+    ref: main
+    src: https://github.com/Ascend-Fivem/ascend-crypto
+
+  - action: download_github
+    dest: ./resources/[ascend]/ascend-weathersync
+    ref: main
+    src: https://github.com/Ascend-Fivem/ascend-weathersync
+
+  - action: download_github
+    dest: ./resources/[ascend]/ascend-policejob
+    ref: main
+    src: https://github.com/Ascend-Fivem/ascend-policejob
+
+  - action: download_github
+    dest: ./resources/[ascend]/ascend-apartments
+    ref: main
+    src: https://github.com/Ascend-Fivem/ascend-apartments
+
+  - action: download_github
+    dest: ./resources/[ascend]/ascend-vehiclekeys
+    ref: main
+    src: https://github.com/Ascend-Fivem/ascend-vehiclekeys
+
+  - action: download_github
+    dest: ./resources/[ascend]/ascend-mechanicjob
+    ref: main
+    src: https://github.com/Ascend-Fivem/ascend-mechanicjob
+
+  - action: download_github
+    dest: ./resources/[ascend]/ascend-phone
+    ref: main
+    src: https://github.com/Ascend-Fivem/ascend-phone
+
+  - action: download_github
+    dest: ./resources/[ascend]/ascend-vineyard
+    ref: main
+    src: https://github.com/Ascend-Fivem/ascend-vineyard
+
+  - action: waste_time # prevent github throttling
+    seconds: 10
+
+  - action: download_github
+    dest: ./resources/[ascend]/ascend-weapons
+    ref: main
+    src: https://github.com/Ascend-Fivem/ascend-weapons
+
+  - action: download_github
+    dest: ./resources/[ascend]/ascend-scrapyard
+    ref: main
+    src: https://github.com/Ascend-Fivem/ascend-scrapyard
+
+  - action: download_github
+    dest: ./resources/[ascend]/ascend-towjob
+    ref: main
+    src: https://github.com/Ascend-Fivem/ascend-towjob
+
+  - action: download_github
+    dest: ./resources/[ascend]/ascend-streetraces
+    ref: main
+    src: https://github.com/Ascend-Fivem/ascend-streetraces
+
+  - action: download_github
+    dest: ./resources/[ascend]/ascend-storerobbery
+    ref: main
+    src: https://github.com/Ascend-Fivem/ascend-storerobbery
+
+  - action: download_github
+    dest: ./resources/[ascend]/ascend-spawn
+    ref: main
+    src: https://github.com/Ascend-Fivem/ascend-spawn
+
+  - action: download_github
+    dest: ./resources/[ascend]/ascend-smallresources
+    ref: main
+    src: https://github.com/Ascend-Fivem/ascend-smallresources
+
+  - action: download_github
+    dest: ./resources/[ascend]/ascend-recyclejob
+    ref: main
+    src: https://github.com/Ascend-Fivem/ascend-recyclejob
+
+  - action: download_github
+    dest: ./resources/[ascend]/ascend-crafting
+    ref: main
+    src: https://github.com/Ascend-Fivem/ascend-crafting
+
+  - action: waste_time # prevent github throttling
+    seconds: 10
+
+  - action: download_github
+    dest: ./resources/[ascend]/ascend-diving
+    ref: main
+    src: https://github.com/Ascend-Fivem/ascend-diving
+
+  - action: download_github
+    dest: ./resources/[ascend]/ascend-cityhall
+    ref: main
+    src: https://github.com/Ascend-Fivem/ascend-cityhall
+
+  - action: download_github
+    dest: ./resources/[ascend]/ascend-truckrobbery
+    ref: main
+    src: https://github.com/Ascend-Fivem/ascend-truckrobbery
+
+  - action: download_github
+    dest: ./resources/[ascend]/ascend-pawnshop
+    ref: main
+    src: https://github.com/Ascend-Fivem/ascend-pawnshop
+
+  - action: download_github
+    dest: ./resources/[ascend]/ascend-minigames
+    ref: main
+    src: https://github.com/Ascend-Fivem/ascend-minigames
+
+  - action: download_github
+    dest: ./resources/[ascend]/ascend-taxijob
+    ref: main
+    src: https://github.com/Ascend-Fivem/ascend-taxijob
+
+  - action: download_github
+    dest: ./resources/[ascend]/ascend-busjob
+    ref: main
+    src: https://github.com/Ascend-Fivem/ascend-busjob
+
+  - action: download_github
+    dest: ./resources/[ascend]/ascend-newsjob
+    ref: main
+    src: https://github.com/Ascend-Fivem/ascend-newsjob
+
+  - action: download_github
+    dest: ./resources/[ascend]/ascend-fuel
+    ref: main
+    src: https://github.com/Ascend-Fivem/ascend-fuel
+
+  - action: download_github
+    dest: ./resources/[ascend]/ascend-jewelery
+    ref: main
+    src: https://github.com/Ascend-Fivem/ascend-jewelery
+
+  - action: waste_time # prevent github throttling
+    seconds: 10
+
+  - action: download_github
+    dest: ./resources/[ascend]/ascend-bankrobbery
+    ref: main
+    src: https://github.com/Ascend-Fivem/ascend-bankrobbery
+
+  - action: download_github
+    dest: ./resources/[ascend]/ascend-banking
+    ref: main
+    src: https://github.com/Ascend-Fivem/ascend-banking
+
+  - action: download_github
+    dest: ./resources/[ascend]/ascend-clothing
+    ref: main
+    src: https://github.com/Ascend-Fivem/ascend-clothing
+
+  - action: download_github
+    dest: ./resources/[ascend]/ascend-hotdogjob
+    ref: main
+    src: https://github.com/Ascend-Fivem/ascend-hotdogjob
+
+  - action: download_github
+    dest: ./resources/[ascend]/ascend-doorlock
+    ref: main
+    src: https://github.com/Ascend-Fivem/ascend-doorlock
+
+  - action: download_github
+    dest: ./resources/[ascend]/ascend-garbagejob
+    ref: main
+    src: https://github.com/Ascend-Fivem/ascend-garbagejob
+
+  - action: download_github
+    dest: ./resources/[ascend]/ascend-drugs
+    ref: main
+    src: https://github.com/Ascend-Fivem/ascend-drugs
+
+  - action: download_github
+    dest: ./resources/[ascend]/ascend-shops
+    ref: main
+    src: https://github.com/Ascend-Fivem/ascend-shops
+
+  - action: download_github
+    dest: ./resources/[ascend]/ascend-interior
+    ref: main
+    src: https://github.com/Ascend-Fivem/ascend-interior
+
+  - action: download_github
+    dest: ./resources/[ascend]/ascend-menu
+    ref: main
+    src: https://github.com/Ascend-Fivem/ascend-menu
+
+  - action: waste_time # prevent github throttling
+    seconds: 10
+
+  - action: download_github
+    dest: ./resources/[ascend]/ascend-input
+    ref: main
+    src: https://github.com/Ascend-Fivem/ascend-input
+
+  - action: download_github
+    dest: ./resources/[ascend]/ascend-loading
+    ref: main
+    src: https://github.com/Ascend-Fivem/ascend-loading
+
+  # Clean up
+  - action: remove_path
+    path: ./tmp
