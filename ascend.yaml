@@ -1,7 +1,7 @@
 $engine: 3
 $onesync: on
 name: Ascend Framework
-version: 1.0.1
+version: 1.0.2
 author: Sanyo & ascend Dev team
 description: An advanced FiveM RP framework including jobs, gangs, housing & more!
 
@@ -71,12 +71,12 @@ tasks:
 
   - action: download_github
     dest: ./resources/[standalone]/interact-sound
-    ref: master
+    ref: main
     src: https://github.com/Ascend-Fivem/interact-sound
 
   - action: download_github
     dest: ./resources/[standalone]/connectqueue
-    ref: master
+    ref: main
     src: https://github.com/Ascend-Fivem/connectqueue
 
   - action: download_github
@@ -87,7 +87,8 @@ tasks:
   - action: waste_time # prevent github throttling
     seconds: 10
 
-    # VOICE
+  # VOICE
+
   - action: download_github
     dest: ./resources/[voice]/pma-voice
     ref: main
@@ -98,7 +99,8 @@ tasks:
     ref: main
     src: https://github.com/Ascend-Fivem/ascend-radio
 
-    # MAPS
+  # MAPS
+
   - action: download_github
     dest: ./resources/[defaultmaps]/hospital_map
     ref: main
@@ -117,9 +119,10 @@ tasks:
   - action: waste_time # prevent github throttling
     seconds: 10
 
-  # Downloading QBCore resources
+  # Ascend resources
+
   - action: download_github
-    dest: ./resources/ascend]/ascend-base
+    dest: ./resources/[ascend]/ascend-base
     ref: main
     src: https://github.com/Ascend-Fivem/ascend-base
 
