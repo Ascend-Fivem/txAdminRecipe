@@ -119,6 +119,18 @@ tasks:
   - action: waste_time # prevent github throttling
     seconds: 10
 
+  # ox resources
+
+  - action: download_github
+    dest: ./resources/[ox]/cfxlua-require
+    ref: main
+    src: https://github.com/overextended/cfxlua-require/releases/tag/v1.0.2
+
+  - action: ox_lib
+    dest: ./resources/[ox]/cfxlua-require
+    ref: main
+    src: https://github.com/overextended/ox/releases/tag/v3.43.2
+
   # Ascend resources
 
   - action: download_github
