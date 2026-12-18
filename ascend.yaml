@@ -50,7 +50,7 @@ tasks:
   - action: download_github
     dest: ./resources/[standalone]/bob74_ipl
     ref: master
-    src: https://github.com/Ascend-Fivem/bob74_ipl
+    src: https://github.com/Ascend-Fivem/bob74_ipl/tree/Enhanced
 
   - action: download_github
     dest: ./resources/[standalone]/safecracker
@@ -109,7 +109,7 @@ tasks:
   - action: download_github
     dest: ./resources/[defaultmaps]/dealer_map
     ref: main
-    src: https://github.com/Ascend-Fivem/dealer_map
+    src: https://github.com/Ascend-Fivem/dealer_map/tree/enhanced
 
   - action: download_github
     dest: ./resources/[defaultmaps]/[prison_map]
@@ -184,7 +184,7 @@ tasks:
   - action: download_github
     dest: ./resources/[ascend]/ascend-hud
     ref: main
-    src: https://github.com/Ascend-Fivem/ascend-hud
+    src: https://github.com/Ascend-Fivem/ascend-hud/tree/Enhanced
 
   - action: download_github
     dest: ./resources/[ascend]/ascend-management
@@ -227,7 +227,7 @@ tasks:
   - action: download_github
     dest: ./resources/[ascend]/ascend-radialmenu
     ref: main
-    src: https://github.com/Ascend-Fivem/ascend-radialmenu
+    src: https://github.com/Ascend-Fivem/ascend-radialmenu/tree/Enhanced
 
   - action: download_github
     dest: ./resources/[ascend]/ascend-crypto
@@ -257,7 +257,7 @@ tasks:
   - action: download_github
     dest: ./resources/[ascend]/ascend-mechanicjob
     ref: main
-    src: https://github.com/Ascend-Fivem/ascend-mechanicjob
+    src: https://github.com/Ascend-Fivem/ascend-mechanicjob/tree/Enhanced
 
   - action: download_github
     dest: ./resources/[ascend]/ascend-phone
@@ -305,7 +305,7 @@ tasks:
   - action: download_github
     dest: ./resources/[ascend]/ascend-smallresources
     ref: main
-    src: https://github.com/Ascend-Fivem/ascend-smallresources
+    src: https://github.com/Ascend-Fivem/ascend-smallresources/tree/Enhanced
 
   - action: download_github
     dest: ./resources/[ascend]/ascend-recyclejob
@@ -416,7 +416,7 @@ tasks:
   - action: download_github
     dest: ./resources/[ascend]/ascend-interior
     ref: main
-    src: https://github.com/Ascend-Fivem/ascend-interior
+    src: https://github.com/Ascend-Fivem/ascend-interior/tree/Enhanced
 
   - action: download_github
     dest: ./resources/[ascend]/ascend-menu
