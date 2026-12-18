@@ -126,7 +126,7 @@ tasks:
     ref: main
     src: https://github.com/overextended/cfxlua-require/releases/tag/v1.0.2
 
-  - action: ox_lib
+  - action: download_github
     dest: ./resources/[ox]/ox_lib
     ref: main
     src: https://github.com/overextended/ox/releases/tag/v3.43.2
