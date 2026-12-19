@@ -80,9 +80,9 @@ tasks:
     src: https://github.com/Ascend-Fivem/connectqueue
 
   - action: download_github
-    dest: ./resources/[standalone]/PolyZone
+    dest: ./resources/[standalone]/illenium-appearance
     ref: master
-    src: https://github.com/Ascend-Fivem/PolyZone
+    src: https://github.com/Ascend-Fivem/illenium-appearance
 
   - action: waste_time # prevent github throttling
     seconds: 10
@@ -130,6 +130,16 @@ tasks:
     dest: ./resources/[ox]/ox_lib
     ref: main
     src: https://github.com/overextended/ox/releases/tag/v3.43.2
+
+  - action: download_github
+    dest: ./resources/[ox]/ox_target
+    ref: main
+    src: https://github.com/Ascend-Fivem/ox_target
+
+  - action: download_github
+    dest: ./resources/[ox]/ox_inventory
+    ref: main
+    src: https://github.com/Ascend-Fivem/ox_inventory/tree/EnhancedOx
 
   # Ascend resources
 
@@ -273,11 +283,6 @@ tasks:
     seconds: 10
 
   - action: download_github
-    dest: ./resources/[ascend]/ascend-weapons
-    ref: main
-    src: https://github.com/Ascend-Fivem/ascend-weapons
-
-  - action: download_github
     dest: ./resources/[ascend]/ascend-scrapyard
     ref: main
     src: https://github.com/Ascend-Fivem/ascend-scrapyard
@@ -409,14 +414,9 @@ tasks:
     src: https://github.com/Ascend-Fivem/ascend-drugs
 
   - action: download_github
-    dest: ./resources/[ascend]/ascend-shops
-    ref: main
-    src: https://github.com/Ascend-Fivem/ascend-shops
-
-  - action: download_github
     dest: ./resources/[ascend]/ascend-interior
     ref: main
-    src: https://github.com/Ascend-Fivem/ascend-interior
+    src: https://github.com/Ascend-Fivem/ascend-interior/tree/EnhancedOx
 
   - action: download_github
     dest: ./resources/[ascend]/ascend-menu
